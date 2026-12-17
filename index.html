@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#153C32" />
+    <title>Amigo Invisible 🎁</title>
+    <meta name="description" content="Descubre a quién regalas con tu código secreto." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-DaAt1lb2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CiIsMy0b.css">
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="bg-gradient"></div>
+      <div class="bg-texture"></div>
+      <div class="particles" id="particles"></div>
+    </div>
+
+    <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+    <main id="app" class="app">
+      <!-- INTRO -->
+      <section id="screen-intro" class="screen active">
+        <div class="hero">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="72" height="72">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#D6B66C"/>
+                  <stop offset="1" stop-color="#9D3040"/>
+                </linearGradient>
+              </defs>
+              <rect x="8" y="26" width="48" height="30" rx="6" fill="url(#g1)"/>
+              <rect x="28" y="26" width="8" height="30" fill="#FFF9F0" opacity="0.9"/>
+              <rect x="4" y="18" width="56" height="12" rx="4" fill="#D6B66C"/>
+              <rect x="28" y="18" width="8" height="12" fill="#9D3040"/>
+              <path d="M32 18 C24 8, 14 10, 18 18 Z" fill="#9D3040"/>
+              <path d="M32 18 C40 8, 50 10, 46 18 Z" fill="#9D3040"/>
+              <circle cx="32" cy="16" r="4" fill="#D6B66C"/>
+            </svg>
+          </div>
+          <h1>Esta Navidad, la magia está en regalar.</h1>
+          <p class="lead">Descubre quién es esa persona especial a la que tendrás que sorprender.</p>
+          <button id="btn-start" class="btn btn-primary" type="button">
+            Descubrir mi amigo invisible
+            <span class="btn-shine" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- FORM -->
+      <section id="screen-form" class="screen">
+        <div class="card form-card">
+          <h2>Tu regalo empieza aquí</h2>
+          <p class="lead">Introduce tu código secreto para descubrir a quién tendrás que regalar.</p>
+
+          <div class="code-wrap" id="code-wrap">
+            <input
+              id="code-input"
+              class="code-hidden"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]{16}"
+              maxlength="16"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-label="Código de 16 dígitos"
+            />
+            <div class="code-groups" aria-hidden="true">
+              <div class="code-group">
+                <span class="code-cell"></span><span class="code-cell"></span><span class="code-cell"></span><span class="code-cell"></span>
+              </div>
+              <div class="code-group">
+                <span class="code-cell"></span><span class="code-cell"></span><span class="code-cell"></span><span class="code-cell"></span>
+              </div>
+              <div class="code-group">
+                <span class="code-cell"></span><span class="code-cell"></span><span class="code-cell"></span><span class="code-cell"></span>
+              </div>
+              <div class="code-group">
+                <span class="code-cell"></span><span class="code-cell"></span><span class="code-cell"></span><span class="code-cell"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress" aria-hidden="true">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+
+          <form id="code-form" autocomplete="off">
+            <button id="btn-reveal" class="btn btn-primary" type="submit" disabled>
+              Revelar mi amigo invisible ✨
+              <span class="btn-shine" aria-hidden="true"></span>
+            </button>
+          </form>
+          <p id="form-error" class="error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ANIM -->
+      <section id="screen-anim" class="screen">
+        <div class="anim-stage">
+          <div class="gift-scene" id="gift-scene" aria-hidden="true">
+            <div class="sparkles"></div>
+            <svg class="gift-svg" viewBox="0 0 200 200" width="220" height="220">
+              <defs>
+                <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2a6b52"/>
+                  <stop offset="1" stop-color="#153C32"/>
+                </linearGradient>
+                <linearGradient id="lidGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#D6B66C"/>
+                  <stop offset="1" stop-color="#b8963f"/>
+                </linearGradient>
+                <radialGradient id="lightGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#FFF9F0" stop-opacity="0.9"/>
+                  <stop offset="1" stop-color="#D6B66C" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- light -->
+              <circle class="gift-light" cx="100" cy="110" r="60" fill="url(#lightGrad)"/>
+              <!-- box body -->
+              <rect class="box-body" x="40" y="100" width="120" height="80" rx="10" fill="url(#boxGrad)" stroke="#D6B66C" stroke-width="2"/>
+              <rect class="box-ribbon-v" x="92" y="100" width="16" height="80" fill="#FFF9F0" opacity="0.85"/>
+              <!-- lid -->
+              <g class="box-lid">
+                <rect x="30" y="80" width="140" height="28" rx="8" fill="url(#lidGrad)" stroke="#b8963f" stroke-width="2"/>
+                <rect x="92" y="80" width="16" height="28" fill="#9D3040"/>
+                <path class="bow" d="M100 80 C88 60, 70 62, 76 78 Z" fill="#9D3040"/>
+                <path class="bow" d="M100 80 C112 60, 130 62, 124 78 Z" fill="#9D3040"/>
+                <circle cx="100" cy="80" r="6" fill="#D6B66C"/>
+              </g>
+            </svg>
+          </div>
+          <p class="anim-text" id="anim-text">Abriendo tu regalo…</p>
+          <button id="btn-skip" class="btn btn-ghost" type="button">Saltar animación</button>
+        </div>
+      </section>
+
+      <!-- REVEAL -->
+      <section id="screen-reveal" class="screen">
+        <div class="reveal-stage">
+          <p class="drum" id="drum-text">Redoble de tambores…</p>
+          <p class="reveal-title" id="reveal-title">¡Tu amigo invisible es...!</p>
+          <div class="reveal-card" id="reveal-card">
+            <div class="card-glow" aria-hidden="true"></div>
+            <p id="recipient" class="recipient"></p>
+          </div>
+          <p class="reveal-sub">¡Ahora toca preparar una sorpresa increíble! 🎁</p>
+          <p class="reveal-extra">Que esta Navidad esté llena de magia y buenos momentos. ✨</p>
+          <button id="btn-again" class="btn btn-ghost" type="button">Volver a intentar</button>
+        </div>
+      </section>
+
+      <!-- ERROR -->
+      <section id="screen-error" class="screen">
+        <div class="card error-card">
+          <div class="error-illustration" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="110" height="110">
+              <rect x="20" y="55" width="80" height="50" rx="8" fill="#245B46" stroke="#D6B66C" stroke-width="2"/>
+              <rect x="52" y="55" width="16" height="50" fill="#FFF9F0" opacity="0.8"/>
+              <rect x="12" y="40" width="96" height="20" rx="6" fill="#D6B66C"/>
+              <rect x="52" y="40" width="16" height="20" fill="#9D3040"/>
+              <path d="M60 40 C50 25, 38 28, 44 40 Z" fill="#9D3040"/>
+              <path d="M60 40 C70 25, 82 28, 76 40 Z" fill="#9D3040"/>
+              <circle cx="60" cy="38" r="5" fill="#D6B66C"/>
+              <text x="60" y="92" text-anchor="middle" font-size="26" fill="#FFF9F0">?</text>
+            </svg>
+          </div>
+          <h2>¡Vaya! No hemos encontrado tu regalo.</h2>
+          <p id="error-text" class="error-msg">Comprueba que has introducido correctamente los 16 dígitos de tu código secreto.</p>
+          <button id="btn-back" class="btn btn-primary" type="button">
+            Volver a intentarlo
+            <span class="btn-shine" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Amigo Invisible</span>
+      <span class="dot">·</span>
+      <span>Hecho con cariño para esta Navidad</span>
+    </footer>
+
+  </body>
+</html>
